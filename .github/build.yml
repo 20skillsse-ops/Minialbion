@@ -1,0 +1,17 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  nds:
+    runs-on: ubuntu-latest
+    container: devkitpro/devkitarm
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cp -r /opt/devkitpro/examples/nds/templates/arm9 minialbion
+          rm -f minialbion/source/*
+          cp main.c minialbion/source/
+          make -C minialbion
+      - uses: actions/upload-artifact@v4
+        with:
+          name: minialbion
+          path: minialbion/minialbion.nds
